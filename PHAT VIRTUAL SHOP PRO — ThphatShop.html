@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PHAT VIRTUAL SHOP PRO — ThphatShop</title>
+  <style>
+    :root {
+      --bg: #09090c;
+      --bg-elev: #0f1015;
+      --card: #15161d;
+      --card-2: #1b1d26;
+      --input: #1e202a;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(232, 201, 138, 0.32);
+      --text: #f5f5f8;
+      --muted: #9b9dab;
+      --gold: #e8c98a;
+      --gold-text: #11100c;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --r-lg: 18px;
+      --r-md: 12px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f4f7;
+      --bg-elev: #ffffff;
+      --card: #ffffff;
+      --card-2: #f8f8fb;
+      --input: #eef0f4;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(146, 108, 38, 0.35);
+      --text: #0f172a;
+      --muted: #64748b;
+      --gold: #111827;
+      --gold-text: #ffffff;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; outline: none; }
+    button { background: none; border: none; cursor: pointer; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .flex-b { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .gap-2 { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+
+    /* Compact Sticky Header */
+    .hdr {
+      position: sticky; top: 0; z-index: 40;
+      height: 56px; padding: 0 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(15, 16, 21, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] .hdr { background: rgba(255, 255, 255, 0.92); }
+    .hdr-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), #b9934c);
+      color: var(--gold-text); font-weight: 900; font-size: 13px;
+      display: grid; place-items: center;
+    }
+    .hdr-user { min-width: 0; }
+    .hdr-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; }
+    .hdr-role { font-size: 10px; font-weight: 800; color: var(--gold); letter-spacing: 0.05em; }
+    .hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .bal-chip {
+      height: 32px; padding: 0 10px; border-radius: 99px;
+      background: var(--emerald-soft); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399; font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    [data-theme="light"] .bal-chip { color: #047857; }
+    .icon-btn {
+      position: relative; width: 34px; height: 34px; border-radius: 10px;
+      background: var(--input); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 14px; font-weight: 700;
+    }
+    .icon-btn:hover { border-color: var(--border-strong); }
+    .dot-badge {
+      position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px;
+      padding: 0 4px; border-radius: 99px; background: var(--gold); color: var(--gold-text);
+      font-size: 10px; font-weight: 900; display: grid; place-items: center;
+    }
+
+    /* Main Content */
+    .main {
+      max-width: 1120px; margin: 0 auto;
+      padding: 14px 12px calc(86px + env(safe-area-inset-bottom));
+    }
+
+    /* Controls */
+    .btn {
+      height: 40px; padding: 0 14px; border-radius: var(--r-md);
+      font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.15s var(--ease), opacity 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: var(--gold); color: var(--gold-text); }
+    .btn-sec { background: var(--input); border: 1px solid var(--border); }
+    .btn-sec:hover { border-color: var(--border-strong); }
+    .btn-ok { background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.38); color: #34d399; }
+    .btn-bad { background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.38); color: #f87171; }
+    .btn-sm { height: 33px; padding: 0 11px; font-size: 12px; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .input {
+      width: 100%; height: 42px; padding: 0 12px; border-radius: var(--r-md);
+      background: var(--input); border: 1px solid var(--border); font-size: 13.5px;
+    }
+    .input:focus { border-color: var(--border-strong); }
+    textarea.input { height: auto; min-height: 78px; padding: 10px 12px; resize: vertical; }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 14px; margin-bottom: 12px;
+      animation: rise 0.25s var(--ease) both;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700;
+      background: var(--input); border: 1px solid var(--border); color: var(--muted);
+    }
+    .badge.ok { color: #34d399; border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.12); }
+    .badge.warn { color: #fbbf24; border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.12); }
+    .badge.bad { color: #f87171; border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.12); }
+    .badge.gold { color: var(--gold); border-color: var(--border-strong); background: rgba(232,201,138,0.12); }
+
+    /* Grids */
+    .grid-prod { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 780px) { .grid-prod { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+    .grid-cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 820px) { .grid-cats { grid-template-columns: repeat(4, 1fr); } }
+    .grid-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 780px) { .grid-kpis { grid-template-columns: repeat(4, 1fr); } }
+
+    .kpi { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .kpi .lbl { font-size: 11.5px; color: var(--muted); }
+    .kpi .val { font-size: 18px; font-weight: 800; margin-top: 3px; }
+
+    .prod-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .prod-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .prod-thumb {
+      aspect-ratio: 16/10; background: linear-gradient(135deg, #1b1d26, #101116);
+      display: grid; place-items: center; font-weight: 900; color: rgba(232,201,138,0.28);
+      position: relative; font-size: 18px;
+    }
+    .prod-thumb .tag {
+      position: absolute; top: 7px; left: 7px; font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 99px; background: rgba(9,9,12,0.78); color: #fff;
+    }
+    .prod-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .prod-title { font-size: 13px; font-weight: 700; line-height: 1.3; }
+    .prod-price { font-size: 14.5px; font-weight: 800; color: var(--gold); }
+    .prod-strike { font-size: 11px; color: var(--muted); text-decoration: line-through; margin-left: 4px; }
+
+    /* Admin Zones & Responsive Tables/Cards */
+    .zone-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .zone-tab {
+      white-space: nowrap; height: 34px; padding: 0 12px; border-radius: 99px;
+      background: var(--input); border: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--muted);
+    }
+    .zone-tab.active { background: var(--gold); color: var(--gold-text); border-color: transparent; }
+
+    .table-wrap { overflow-x: auto; display: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 11.5px; }
+    .card-list { display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 760px) {
+      .table-wrap { display: block; }
+      .card-list { display: none; }
+    }
+
+    /* Slide-out Drawer */
+    .backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.62);
+      opacity: 0; pointer-events: none; transition: opacity 0.22s var(--ease);
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 65;
+      width: min(310px, 86vw); background: var(--bg-elev); border-left: 1px solid var(--border);
+      padding: 14px; transform: translateX(100%); transition: transform 0.26s var(--ease);
+      display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-btn {
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 11px;
+      font-size: 13px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 8px;
+    }
+    .drawer-btn:hover, .drawer-btn.active { background: var(--input); color: var(--text); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      height: calc(58px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(15, 16, 21, 0.94); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+    }
+    [data-theme="light"] .bottom-nav { background: rgba(255, 255, 255, 0.96); }
+    .bnav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-size: 10.5px; font-weight: 700; color: var(--muted);
+    }
+    .bnav-btn.active { color: var(--gold); }
+
+    /* Viewport-safe Modal */
+    .modal-wrap {
+      position: fixed; inset: 0; z-index: 80; display: none; place-items: center;
+      padding: 14px; background: rgba(0,0,0,0.72); backdrop-filter: blur(5px);
+    }
+    .modal-wrap.open { display: grid; }
+    .modal {
+      width: 100%; max-width: 540px; max-height: calc(100dvh - 28px); overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border-strong); border-radius: 18px; padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Toasts */
+    #toasts {
+      position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+      z-index: 120; width: min(360px, 92vw); display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+    }
+    .toast {
+      background: var(--card-2); border: 1px solid var(--border-strong);
+      padding: 10px 13px; border-radius: 12px; font-size: 12.5px; font-weight: 700; text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    /* Auth */
+    .auth-wrap { min-height: 100dvh; display: grid; place-items: center; padding: 18px 14px; }
+    .auth-box { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
+    .kv { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+    .kv:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div id="toasts"></div>
+
+  <!-- AUTH -->
+  <section id="auth-screen" class="auth-wrap">
+    <div class="auth-box">
+      <div class="flex-b mb-3">
+        <div class="hdr-left">
+          <div class="logo">TP</div>
+          <div>
+            <div style="font-weight:900;font-size:15px">PHAT VIRTUAL SHOP PRO</div>
+            <div class="muted" style="font-size:11px" id="auth-sub">Standalone v4 • Mock Server Guard</div>
+          </div>
+        </div>
+        <div class="gap-2">
+          <button class="icon-btn" onclick="toggleLang()" id="auth-lang">VI</button>
+          <button class="icon-btn" onclick="toggleTheme()">◐</button>
+        </div>
+      </div>
+
+      <div id="auth-login-form">
+        <div class="field">
+          <label id="lbl-email">Email</label>
+          <input class="input" id="login-email" type="email" value="admin@thphat.vn" />
+        </div>
+        <div class="field">
+          <label id="lbl-pass">Mật khẩu</label>
+          <input class="input" id="login-pass" type="password" value="123456" />
+        </div>
+        <div class="field">
+          <label id="lbl-captcha">CAPTCHA</label>
+          <div class="gap-2" style="align-items:center">
+            <canvas id="cap-canvas" width="118" height="42" style="border-radius:10px;border:1px solid var(--border)"></canvas>
+            <button type="button" class="icon-btn" onclick="drawCaptcha()">↻</button>
+            <input class="input" id="login-cap" style="flex:1;min-width:90px" placeholder="Mã" />
+          </div>
+        </div>
+        <button class="btn btn-gold btn-block mt-2" onclick="handleLogin()" id="btn-login">Đăng nhập</button>
+        <div class="gap-2 mt-2" style="justify-content:center">
+          <button class="badge" onclick="quickDemo('user@thphat.vn')">Demo User</button>
+          <button class="badge" onclick="quickDemo('ctv@thphat.vn')">Demo CTV</button>
+          <button class="badge" onclick="quickDemo('admin@thphat.vn')">Demo Admin</button>
+        </div>
+        <div class="mt-3" style="text-align:center;font-size:12.5px">
+          <button class="muted" style="text-decoration:underline" onclick="toggleAuthMode('reg')" id="link-to-reg">Đăng ký tài khoản mới + OTP mô phỏng</button>
+        </div>
+      </div>
+
+      <div id="auth-reg-form" class="hidden">
+        <div class="field"><label>Tên hiển thị</label><input class="input" id="reg-name" placeholder="Nguyễn Văn A" /></div>
+        <div class="field"><label>Email</label><input class="input" id="reg-email" type="email" placeholder="user@example.com" /></div>
+        <div class="field"><label>Mật khẩu (≥ 6 ký tự)</label><input class="input" id="reg-pass" type="password" /></div>
+        <div class="field">
+          <label>OTP Email (mô phỏng client)</label>
+          <div class="gap-2">
+            <input class="input" id="reg-otp-input" style="flex:1" placeholder="Nhập mã OTP" />
+            <button type="button" class="btn btn-sec btn-sm" onclick="sendMockOtp()">Gửi OTP</button>
+          </div>
+          <div class="muted mt-2" style="font-size:11.5px" id="reg-otp-hint">Chưa gửi OTP.</div>
+        </div>
+        <button class="btn btn-gold btn-block" onclick="handleRegister()">Tạo tài khoản</button>
+        <div class="mt-3" style="text-align:center;font-size:12.5px">
+          <button class="muted" style="text-decoration:underline" onclick="toggleAuthMode('login')">Quay lại đăng nhập</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section id="app-screen" class="hidden">
+    <header class="hdr">
+      <div class="hdr-left">
+        <div class="logo" onclick="go('home')">TP</div>
+        <div class="hdr-user">
+          <div class="hdr-name" id="hdr-name">User</div>
+          <div class="hdr-role" id="hdr-role">USER</div>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <button class="bal-chip" onclick="go('wallet')" id="hdr-bal">0 ₫</button>
+        <button class="icon-btn" onclick="openCartModal()" title="Giỏ hàng">🛒<span class="dot-badge" id="cart-badge">0</span></button>
+        <button class="icon-btn" onclick="toggleDrawer(true)" title="Menu">☰</button>
+      </div>
+    </header>
+
+    <main class="main" id="view-root"></main>
+
+    <nav class="bottom-nav">
+      <button class="bnav-btn active" data-nav="home" onclick="go('home')">🏠<span id="bn-home">Trang chủ</span></button>
+      <button class="bnav-btn" data-nav="cats" onclick="go('cats')">🗂️<span id="bn-cats">Danh mục</span></button>
+      <button class="bnav-btn" data-nav="orders" onclick="go('orders')">📦<span id="bn-orders">Đơn hàng</span></button>
+      <button class="bnav-btn" data-nav="wallet" onclick="go('wallet')">💳<span id="bn-wallet">Ví</span></button>
+      <button class="bnav-btn" data-nav="account" onclick="go('account')">👤<span id="bn-account">Tài khoản</span></button>
+    </nav>
+  </section>
+
+  <!-- DRAWER -->
+  <div class="backdrop" id="backdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawer">
+    <div class="flex-b mb-3" style="padding-bottom:10px;border-bottom:1px solid var(--border)">
+      <strong>Menu</strong>
+      <button class="icon-btn" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <button class="drawer-btn" onclick="go('home');toggleDrawer(false)">🏠 <span id="dr-home">Trang chủ</span></button>
+    <button class="drawer-btn" onclick="go('cats');toggleDrawer(false)">🗂️ <span id="dr-cats">Danh mục</span></button>
+    <button class="drawer-btn" onclick="go('orders');toggleDrawer(false)">📦 <span id="dr-orders">Đơn hàng</span></button>
+    <button class="drawer-btn" onclick="go('wallet');toggleDrawer(false)">💳 <span id="dr-wallet">Ví & Sổ cái</span></button>
+    <button class="drawer-btn" onclick="go('account');toggleDrawer(false)">👤 <span id="dr-account">Tài khoản</span></button>
+    <button class="drawer-btn hidden" id="dr-ctv" onclick="go('ctv');toggleDrawer(false)">🛠️ CTV Hub</button>
+    <button class="drawer-btn hidden" id="dr-admin" onclick="go('admin');toggleDrawer(false)">🛡️ Admin Ops (11 khu vực)</button>
+    <div style="border-top:1px solid var(--border);margin-top:8px;padding-top:8px" class="gap-2">
+      <button class="btn btn-sec btn-sm" style="flex:1" onclick="toggleLang()" id="dr-lang">VI / EN</button>
+      <button class="btn btn-sec btn-sm" style="flex:1" onclick="toggleCurr()" id="dr-curr">VND / USD</button>
+      <button class="btn btn-sec btn-sm" style="flex:1" onclick="toggleTheme()">◐ Theme</button>
+    </div>
+    <button class="drawer-btn mt-3" style="color:#f87171" onclick="logout()">🚪 <span id="dr-logout">Đăng xuất</span></button>
+  </aside>
+
+  <!-- MODAL -->
+  <div class="modal-wrap" id="modal-wrap" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="flex-b mb-3">
+        <strong id="modal-title">Modal</strong>
+        <button class="icon-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = "pvsp_html_v4";
+    const QR_KEY = "tp_qr_config_v1";
+    const FX = 25450;
+
+    const I18N = {
+      vi: {
+        home: "Trang chủ", cats: "Danh mục", orders: "Đơn hàng", wallet: "Ví", account: "Tài khoản",
+        logout: "Đăng xuất", login: "Đăng nhập", email: "Email", pass: "Mật khẩu", captcha: "CAPTCHA",
+        buy: "Mua ngay", addCart: "Thêm giỏ", checkout: "Thanh toán giỏ hàng", empty: "Chưa có dữ liệu."
+      },
+      en: {
+        home: "Home", cats: "Categories", orders: "Orders", wallet: "Wallet", account: "Account",
+        logout: "Sign out", login: "Sign in", email: "Email", pass: "Password", captcha: "CAPTCHA",
+        buy: "Buy now", addCart: "Add cart", checkout: "Checkout cart", empty: "No records."
+      }
+    };
+
+    const ADMIN_ZONES = [
+      ["overview", "Tổng quan"], ["users", "Người dùng"], ["products", "Sản phẩm"],
+      ["categories", "Danh mục"], ["orders", "Đơn hàng"], ["deposits", "Nạp tiền"],
+      ["withdrawals", "Rút tiền"], ["inventory", "Kho hàng"], ["promos", "Khuyến mãi"],
+      ["audit", "Nhật ký"], ["settings", "Cài đặt"]
+    ];
+
+    let db = null;
+    let session = null;
+    let route = "home";
+    let adminZone = "overview";
+    let selectedCat = "";
+    let cart = [];
+    let capCode = "";
+    let mockOtp = { code: "", email: "", expiresAt: 0 };
+    const idempotencySeen = new Set();
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const uid = p => p + "-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    const nowIso = () => new Date().toLocaleString("vi-VN");
+    const t = k => (I18N[db?.lang || "vi"]?.[k]) || k;
+
+    function toast(msg) {
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      $("toasts").appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }
+
+    function fmt(vnd) {
+      const n = Number(vnd || 0);
+      if ((db?.curr || "VND") === "USD") return "$" + (n / FX).toFixed(2);
+      return n.toLocaleString("vi-VN") + " ₫";
+    }
+
+    async function hashPw(salt, pw) {
+      try {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + ":" + pw));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      } catch {
+        return "h_" + btoa(salt + ":" + pw);
+      }
+    }
+
+    function seedDb() {
+      return {
+        version: 4,
+        lang: "vi",
+        curr: "VND",
+        theme: "dark",
+        flashSale: { enabled: false, pct: 15, productIds: [] },
+        vouchers: [
+          { code: "VIP10", pct: 10, minOrder: 30000, active: true },
+          { code: "NEW20", pct: 20, minOrder: 100000, active: true }
+        ],
+        users: [
+          { id: "u-admin", name: "Admin Phat", email: "admin@thphat.vn", salt: "sa", hash: "", role: "admin", vip: "VIP 4", balance: 1200000, totalIn: 1200000, totalSpent: 0, ctvTaxPct: 5, banned: false, failCount: 0, lockUntil: 0 },
+          { id: "u-ctv", name: "CTV Shop", email: "ctv@thphat.vn", salt: "sc", hash: "", role: "ctv", vip: "VIP 2", balance: 350000, totalIn: 200000, totalSpent: 50000, ctvTaxPct: 10, banned: false, failCount: 0, lockUntil: 0 },
+          { id: "u-user", name: "Khách Demo", email: "user@thphat.vn", salt: "su", hash: "", role: "user", vip: "VIP 1", balance: 220000, totalIn: 300000, totalSpent: 80000, ctvTaxPct: 10, banned: false, failCount: 0, lockUntil: 0 }
+        ],
+        categories: [
+          { id: "c-acc", name: "Tài khoản & Code", ownerEmail: "ctv@thphat.vn" },
+          { id: "c-svc", name: "Cày thuê & Dịch vụ", ownerEmail: "ctv@thphat.vn" }
+        ],
+        products: [
+          { id: "p-1", catId: "c-acc", title: "Code Redfinger 7 ngày", price: 35000, mode: "auto", stockLines: ["RF-A1", "RF-B2", "RF-C3", "RF-D4"], stock: 4, sold: 19, sellerEmail: "ctv@thphat.vn", desc: "Giao mã tự động sau khi thanh toán." },
+          { id: "p-2", catId: "c-svc", title: "Cày Level King Legacy Sea 3", price: 60000, mode: "chat", stockLines: [], stock: 8, sold: 11, sellerEmail: "ctv@thphat.vn", desc: "Giữ tiền Escrow đến khi xác nhận hoàn tất." },
+          { id: "p-3", catId: "c-acc", title: "Acc Roblox Random Sea 3", price: 90000, mode: "auto", stockLines: ["ACC-01:PASS1", "ACC-02:PASS2"], stock: 2, sold: 7, sellerEmail: "ctv@thphat.vn", desc: "Tài khoản kiểm tra sẵn." }
+        ],
+        orders: [],
+        deposits: [
+          { id: "DEP-001", userId: "u-user", email: "user@thphat.vn", amount: 300000, status: "approved", at: nowIso() }
+        ],
+        withdrawals: [
+          { id: "WD-001", userId: "u-ctv", email: "ctv@thphat.vn", amount: 100000, bank: "MB Bank", acc: "0987654321", status: "pending", at: nowIso() }
+        ],
+        ledger: [
+          { id: "TX-SEED1", ref: "DEP-001", userId: "u-user", type: "deposit", amount: 300000, status: "posted", actor: "admin@thphat.vn", orderId: "", note: "Nạp đầu kỳ", at: nowIso() }
+        ],
+        audit: [
+          { id: "LOG-1", actor: "system", action: "Khởi tạo DB v4 (chế độ mô phỏng client)", at: nowIso() }
+        ]
+      };
+    }
+
+    async function ensureSeedHashes() {
+      for (const u of db.users) {
+        if (!u.hash) u.hash = await hashPw(u.salt, "123456");
+      }
+    }
+
+    function saveDb() {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      renderHdr();
+    }
+
+    function appendLedger({ userId, type, amount, ref, orderId = "", note = "" }) {
+      db.ledger.unshift({
+        id: uid("TX"), ref: ref || uid("REF"), userId, type,
+        amount: Number(amount), status: "posted",
+        actor: currentUser()?.email || "system", orderId, note, at: nowIso()
+      });
+    }
+
+    function appendAudit(action) {
+      db.audit.unshift({ id: uid("LOG"), actor: currentUser()?.email || "guest", action, at: nowIso() });
+      if (db.audit.length > 200) db.audit.pop();
+    }
+
+    function guardAction(requiredRoles, idemKey) {
+      if (!session || Date.now() > session.expiresAt) {
+        toast("Phiên đăng nhập đã hết hạn.");
+        logout();
+        return false;
+      }
+      const u = currentUser();
+      if (!u || u.banned) { toast("Tài khoản không hợp lệ hoặc bị khóa."); return false; }
+      if (requiredRoles && !requiredRoles.includes(u.role)) {
+        appendAudit(`Từ chối quyền ${u.role} cho thao tác yêu cầu ${requiredRoles.join("/")}`);
+        toast("Không đủ quyền thực hiện thao tác.");
+        return false;
+      }
+      if (idemKey) {
+        if (idempotencySeen.has(idemKey)) { toast("Giao dịch trùng đã được chặn."); return false; }
+        idempotencySeen.add(idemKey);
+      }
+      return true;
+    }
+
+    function currentUser() {
+      return db?.users?.find(u => u.id === session?.userId) || null;
+    }
+
+    function getQr() {
+      try {
+        return JSON.parse(localStorage.getItem(QR_KEY) || "null") || {
+          bank: "MB Bank", acc: "0388889999", owner: "THUAN PHAT",
+          qrUrl: "https://img.vietqr.io/image/MB-0388889999-compact2.png"
+        };
+      } catch {
+        return { bank: "MB Bank", acc: "0388889999", owner: "THUAN PHAT", qrUrl: "" };
+      }
+    }
+
+    function applyTheme() { document.documentElement.setAttribute("data-theme", db.theme || "dark"); }
+    function toggleTheme() { db.theme = db.theme === "dark" ? "light" : "dark"; applyTheme(); saveDb(); }
+    function toggleLang() { db.lang = db.lang === "vi" ? "en" : "vi"; saveDb(); syncLabels(); render(); }
+    function toggleCurr() { db.curr = db.curr === "VND" ? "USD" : "VND"; saveDb(); render(); }
+
+    function syncLabels() {
+      $("auth-lang").textContent = db.lang.toUpperCase();
+      $("lbl-email").textContent = t("email");
+      $("lbl-pass").textContent = t("pass");
+      $("lbl-captcha").textContent = t("captcha");
+      $("btn-login").textContent = t("login");
+      $("bn-home").textContent = t("home");
+      $("bn-cats").textContent = t("cats");
+      $("bn-orders").textContent = t("orders");
+      $("bn-wallet").textContent = t("wallet");
+      $("bn-account").textContent = t("account");
+      $("dr-home").textContent = t("home");
+      $("dr-cats").textContent = t("cats");
+      $("dr-orders").textContent = t("orders");
+      $("dr-wallet").textContent = t("wallet") + " & Ledger";
+      $("dr-account").textContent = t("account");
+      $("dr-logout").textContent = t("logout");
+    }
+
+    function drawCaptcha() {
+      const c = $("cap-canvas"), ctx = c.getContext("2d");
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      capCode = Array.from({ length: 5 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      ctx.fillStyle = "#12131a"; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "#e8c98a"; ctx.font = "bold 20px monospace";
+      ctx.fillText(capCode, 16, 28);
+    }
+
+    function toggleAuthMode(m) {
+      $("auth-login-form").classList.toggle("hidden", m === "reg");
+      $("auth-reg-form").classList.toggle("hidden", m !== "reg");
+    }
+    function quickDemo(email) {
+      $("login-email").value = email; $("login-pass").value = "123456"; $("login-cap").value = capCode;
+    }
+
+    async function handleLogin() {
+      const email = $("login-email").value.trim().toLowerCase();
+      const pass = $("login-pass").value;
+      const cap = $("login-cap").value.trim().toUpperCase();
+      if (cap !== capCode) { drawCaptcha(); return toast("Sai mã CAPTCHA."); }
+      const u = db.users.find(x => x.email === email);
+      if (!u) return toast("Không tìm thấy tài khoản.");
+      if (u.banned) return toast("Tài khoản đã bị khóa.");
+      if (Date.now() < (u.lockUntil || 0)) return toast("Tạm khóa đăng nhập do nhập sai nhiều lần.");
+      const h = await hashPw(u.salt, pass);
+      if (h !== u.hash) {
+        u.failCount = (u.failCount || 0) + 1;
+        if (u.failCount >= 5) { u.lockUntil = Date.now() + 60000; u.failCount = 0; }
+        saveDb(); drawCaptcha();
+        return toast("Sai mật khẩu.");
+      }
+      u.failCount = 0;
+      session = { userId: u.id, expiresAt: Date.now() + 1000 * 60 * 60 * 8 };
+      appendAudit("Đăng nhập " + u.email);
+      saveDb(); enterApp();
+    }
+
+    function sendMockOtp() {
+      const email = $("reg-email").value.trim().toLowerCase();
+      if (!email.includes("@")) return toast("Nhập email hợp lệ.");
+      mockOtp = { code: String(Math.floor(100000 + Math.random() * 900000)), email, expiresAt: Date.now() + 180000 };
+      $("reg-otp-hint").textContent = "OTP mô phỏng (3 phút): " + mockOtp.code;
+      toast("Đã gửi OTP mô phỏng.");
+    }
+
+    async function handleRegister() {
+      const name = $("reg-name").value.trim(), email = $("reg-email").value.trim().toLowerCase(), pass = $("reg-pass").value, otp = $("reg-otp-input").value.trim();
+      if (!name || !email.includes("@") || pass.length < 6) return toast("Thiếu thông tin hợp lệ.");
+      if (otp !== mockOtp.code || email !== mockOtp.email || Date.now() > mockOtp.expiresAt) return toast("OTP không hợp lệ hoặc hết hạn.");
+      if (db.users.some(x => x.email === email)) return toast("Email đã tồn tại.");
+      const salt = "s_" + Math.random().toString(36).slice(2, 7);
+      const u = { id: uid("U"), name, email, salt, hash: await hashPw(salt, pass), role: "user", vip: "VIP 1", balance: 0, totalIn: 0, totalSpent: 0, ctvTaxPct: 10, banned: false, failCount: 0, lockUntil: 0 };
+      db.users.push(u);
+      session = { userId: u.id, expiresAt: Date.now() + 1000 * 60 * 60 * 8 };
+      appendAudit("Đăng ký " + email);
+      saveDb(); enterApp();
+    }
+
+    function logout() {
+      session = null; cart = [];
+      $("app-screen").classList.add("hidden");
+      $("auth-screen").classList.remove("hidden");
+      drawCaptcha();
+    }
+
+    function enterApp() {
+      $("auth-screen").classList.add("hidden");
+      $("app-screen").classList.remove("hidden");
+      const u = currentUser();
+      $("dr-ctv").classList.toggle("hidden", !["ctv", "admin"].includes(u.role));
+      $("dr-admin").classList.toggle("hidden", u.role !== "admin");
+      syncLabels(); go("home");
+    }
+
+    function renderHdr() {
+      const u = currentUser(); if (!u) return;
+      $("hdr-name").textContent = u.name;
+      $("hdr-role").textContent = `${u.role.toUpperCase()} • ${u.vip}`;
+      $("hdr-bal").textContent = fmt(u.balance);
+      $("cart-badge").textContent = String(cart.reduce((s, i) => s + i.qty, 0));
+    }
+
+    function toggleDrawer(o) { $("backdrop").classList.toggle("open", o); $("drawer").classList.toggle("open", o); }
+    function openModal(title, html) { $("modal-title").textContent = title; $("modal-body").innerHTML = html; $("modal-wrap").classList.add("open"); }
+    function closeModal() { $("modal-wrap").classList.remove("open"); }
+
+    function go(r) {
+      route = r;
+      document.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === r));
+      render();
+    }
+
+    function unitPrice(p) {
+      const fs = db.flashSale;
+      if (fs?.enabled && fs.productIds.includes(p.id)) {
+        return Math.max(1000, Math.round(p.price * (1 - (fs.pct || 0) / 100)));
+      }
+      return p.price;
+    }
+
+    function activeFlashProducts() {
+      if (!db.flashSale?.enabled) return [];
+      return db.products.filter(p => db.flashSale.productIds.includes(p.id) && p.stock > 0);
+    }
+
+    function render() {
+      renderHdr();
+      const root = $("view-root");
+      if (route === "home") renderHome(root);
+      else if (route === "cats") renderCats(root);
+      else if (route === "orders") renderOrders(root);
+      else if (route === "wallet") renderWallet(root);
+      else if (route === "account") renderAccount(root);
+      else if (route === "ctv") renderCtv(root);
+      else if (route === "admin") renderAdmin(root);
+    }
+
+    function prodCardHtml(p) {
+      const up = unitPrice(p);
+      const onSale = up < p.price;
+      const low = p.stock <= 2;
+      return `
+        <div class="prod-card">
+          <div class="prod-thumb">
+            ${p.mode === "auto" ? "AUTO" : "ESCROW"}
+            <span class="tag">${p.mode === "auto" ? "Tự động" : "Giữ tiền"}</span>
+          </div>
+          <div class="prod-body">
+            <div class="prod-title">${esc(p.title)}</div>
+            <div>
+              <span class="prod-price">${fmt(up)}</span>
+              ${onSale ? `<span class="prod-strike">${fmt(p.price)}</span>` : ""}
+            </div>
+            <div class="flex-b" style="font-size:11px">
+              <span class="${low ? "badge warn" : "badge"}">Kho: ${p.stock}</span>
+              <span class="muted">Đã bán: ${p.sold}</span>
+            </div>
+            <div class="gap-2" style="margin-top:auto">
+              <button class="btn btn-sec btn-sm" style="flex:1" onclick="addToCart('${p.id}')">${t("addCart")}</button>
+              <button class="btn btn-gold btn-sm" style="flex:1" onclick="buySingle('${p.id}')">${t("buy")}</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderHome(root) {
+      const fsItems = activeFlashProducts();
+      root.innerHTML = `
+        ${fsItems.length ? `
+          <div class="panel" style="border-color:var(--border-strong)">
+            <div class="flex-b mb-2">
+              <strong style="color:var(--gold)">⚡ FLASH SALE -${db.flashSale.pct}%</strong>
+              <span class="badge gold">${fsItems.length} SP</span>
+            </div>
+            <div class="grid-prod">${fsItems.map(prodCardHtml).join("")}</div>
+          </div>` : ""}
+        <div class="panel">
+          <div class="flex-b mb-2">
+            <strong>${t("home")}</strong>
+            <input class="input" id="q-prod" style="max-width:220px;height:34px" placeholder="Tìm sản phẩm..." oninput="filterHomeList(this.value)" />
+          </div>
+          <div class="grid-prod" id="home-prod-grid">${db.products.map(prodCardHtml).join("")}</div>
+        </div>`;
+    }
+
+    function filterHomeList(q) {
+      q = (q || "").toLowerCase();
+      const list = db.products.filter(p => p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+      $("home-prod-grid").innerHTML = list.length ? list.map(prodCardHtml).join("") : `<div class="muted">${t("empty")}</div>`;
+    }
+
+    function renderCats(root) {
+      const list = selectedCat ? db.products.filter(p => p.catId === selectedCat) : db.products;
+      root.innerHTML = `
+        <div class="panel">
+          <div class="grid-cats mb-3">
+            <button class="btn ${!selectedCat ? "btn-gold" : "btn-sec"} btn-sm" onclick="selectedCat='';render()">Tất cả</button>
+            ${db.categories.map(c => `<button class="btn ${selectedCat===c.id ? "btn-gold" : "btn-sec"} btn-sm" onclick="selectedCat='${c.id}';render()">${esc(c.name)}</button>`).join("")}
+          </div>
+          <div class="grid-prod">${list.map(prodCardHtml).join("") || `<div class="muted">${t("empty")}</div>`}</div>
+        </div>`;
+    }
+
+    function addToCart(pid) {
+      const p = db.products.find(x => x.id === pid);
+      if (!p || p.stock <= 0) return toast("Hết hàng.");
+      const ex = cart.find(i => i.pid === pid);
+      if (ex) {
+        if (ex.qty + 1 > p.stock) return toast("Vượt tồn kho.");
+        ex.qty++;
+      } else cart.push({ pid, qty: 1 });
+      renderHdr();
+      toast("Đã thêm vào giỏ.");
+    }
+
+    function openCartModal() {
+      if (!cart.length) return openModal("Giỏ hàng", `<div class="muted">${t("empty")}</div>`);
+      const subtotal = cart.reduce((s, i) => {
+        const p = db.products.find(x => x.id === i.pid);
+        return s + (p ? unitPrice(p) * i.qty : 0);
+      }, 0);
+      openModal("Giỏ hàng", `
+        ${cart.map(i => {
+          const p = db.products.find(x => x.id === i.pid);
+          return p ? `<div class="kv"><span>${esc(p.title)} × ${i.qty}</span><b>${fmt(unitPrice(p)*i.qty)}</b></div>` : "";
+        }).join("")}
+        <div class="field mt-2">
+          <label>Voucher</label>
+          <input class="input" id="cart-voucher" placeholder="VD: VIP10" />
+        </div>
+        <div class="kv"><span>Tạm tính</span><b>${fmt(subtotal)}</b></div>
+        <button class="btn btn-gold btn-block mt-3" onclick="checkoutCart($('cart-voucher').value.trim().toUpperCase())">${t("checkout")}</button>
+      `);
+    }
+
+    function buySingle(pid) {
+      cart = [{ pid, qty: 1 }];
+      checkoutCart("");
+    }
+
+    function checkoutCart(voucherCode) {
+      const u = currentUser();
+      const idemKey = "CHK-" + u.id + "-" + JSON.stringify(cart) + "-" + voucherCode + "-" + Math.floor(Date.now() / 3000);
+      if (!guardAction(["user", "ctv", "admin"], idemKey)) return;
+      if (!cart.length) return toast("Giỏ trống.");
+
+      let rawTotal = 0;
+      const items = [];
+      for (const it of cart) {
+        const p = db.products.find(x => x.id === it.pid);
+        if (!p || p.stock < it.qty) return toast("Kho không đủ cho " + (p?.title || it.pid));
+        const up = unitPrice(p);
+        rawTotal += up * it.qty;
+        items.push({ p, qty: it.qty, unitPrice: up });
+      }
+
+      let discount = 0;
+      if (voucherCode) {
+        const v = db.vouchers.find(x => x.active && x.code === voucherCode && rawTotal >= x.minOrder);
+        if (!v) return toast("Voucher không hợp lệ.");
+        discount = Math.round(rawTotal * v.pct / 100);
+      }
+      const total = Math.max(0, rawTotal - discount);
+      if (u.balance < total) return toast("Số dư không đủ.");
+
+      u.balance -= total;
+      u.totalSpent += total;
+
+      const deliveredCodes = [];
+      for (const it of items) {
+        const p = it.p;
+        if (p.mode === "auto") {
+          const codes = p.stockLines.splice(0, it.qty);
+          deliveredCodes.push(...codes);
+        }
+        p.stock = Math.max(0, p.stock - it.qty);
+        p.sold += it.qty;
+      }
+
+      const ordId = uid("ORD");
+      const firstSeller = items[0].p.sellerEmail;
+      const sellerUser = db.users.find(x => x.email === firstSeller);
+      const taxPct = sellerUser?.ctvTaxPct ?? 10;
+      const fee = Math.round(total * taxPct / 100);
+      const netSeller = Math.max(0, total - fee);
+
+      const order = {
+        id: ordId, userId: u.id, buyerEmail: u.email, sellerEmail: firstSeller,
+        items: items.map(x => ({ pid: x.p.id, title: x.p.title, qty: x.qty, price: x.unitPrice, mode: x.p.mode })),
+        total, discount, fee, netSeller, escrowStatus: "held",
+        stage: items.every(x => x.p.mode === "auto") ? "delivered" : "processing",
+        deliveredCodes, refunded: false, released: false, at: nowIso()
+      };
+      db.orders.unshift(order);
+      appendLedger({ userId: u.id, type: "purchase", amount: -total, ref: ordId, orderId: ordId, note: "Thanh toán đơn hàng" });
+      appendAudit(`Mua đơn ${ordId} (${total}₫)`);
+      cart = [];
+      saveDb(); closeModal();
+      toast("Đặt hàng thành công: " + ordId);
+      go("orders");
+    }
+
+    function renderOrders(root) {
+      const u = currentUser();
+      const list = u.role === "admin" ? db.orders : db.orders.filter(o => o.userId === u.id || o.sellerEmail === u.email);
+      root.innerHTML = `
+        <div class="panel">
+          <strong class="mb-2" style="display:block">${t("orders")} (${list.length})</strong>
+          ${list.length ? list.map(o => `
+            <div class="panel" style="background:var(--card-2)">
+              <div class="flex-b">
+                <span class="mono"><b>${esc(o.id)}</b></span>
+                <span class="badge ${o.stage==="completed"?"ok":o.stage==="cancelled"?"bad":"warn"}">${o.stage} • escrow:${o.escrowStatus}</span>
+              </div>
+              <div class="muted mt-2" style="font-size:12px">${o.items.map(i => `${esc(i.title)} ×${i.qty}`).join(", ")} • ${fmt(o.total)}</div>
+              ${o.deliveredCodes.length ? `<div class="mono mt-2" style="font-size:11.5px;color:#34d399">Mã: ${o.deliveredCodes.map(esc).join(", ")}</div>` : ""}
+              <div class="gap-2 mt-2">
+                ${o.userId === u.id && o.escrowStatus === "held" ? `<button class="btn btn-ok btn-sm" onclick="releaseEscrow('${o.id}')">Xác nhận nhận & giải ngân</button>` : ""}
+                ${(u.role === "admin" || o.sellerEmail === u.email) && o.escrowStatus === "held" ? `<button class="btn btn-bad btn-sm" onclick="refundOrder('${o.id}')">Hoàn tiền (1 lần)</button>` : ""}
+              </div>
+            </div>`).join("") : `<div class="muted">${t("empty")}</div>`}
+        </div>`;
+    }
+
+    function releaseEscrow(ordId) {
+      if (!guardAction(["user", "ctv", "admin"], "REL-" + ordId)) return;
+      const o = db.orders.find(x => x.id === ordId);
+      if (!o || o.released || o.refunded || o.escrowStatus !== "held") return toast("Đơn không thể giải ngân.");
+      o.released = true; o.escrowStatus = "released"; o.stage = "completed";
+      const seller = db.users.find(x => x.email === o.sellerEmail);
+      if (seller) {
+        seller.balance += o.netSeller;
+        appendLedger({ userId: seller.id, type: "ctv_commission", amount: o.netSeller, ref: ordId, orderId: ordId, note: `Giải ngân sau phí ${o.fee}₫` });
+      }
+      appendAudit("Giải ngân escrow " + ordId);
+      saveDb(); render(); toast("Đã giải ngân.");
+    }
+
+    function refundOrder(ordId) {
+      if (!guardAction(["ctv", "admin"], "REF-" + ordId)) return;
+      const o = db.orders.find(x => x.id === ordId);
+      if (!o || o.refunded || o.released || o.escrowStatus !== "held") return toast("Đơn đã xử lý hoặc đã hoàn.");
+      o.refunded = true; o.escrowStatus = "refunded"; o.stage = "cancelled";
+      const buyer = db.users.find(x => x.id === o.userId);
+      if (buyer) {
+        buyer.balance += o.total;
+        appendLedger({ userId: buyer.id, type: "refund", amount: o.total, ref: ordId, orderId: ordId, note: "Hoàn tiền đơn hàng" });
+      }
+      appendAudit("Hoàn tiền đơn " + ordId);
+      saveDb(); render(); toast("Đã hoàn tiền.");
+    }
+
+    function renderWallet(root) {
+      const u = currentUser();
+      const qr = getQr();
+      const ledger = u.role === "admin" ? db.ledger : db.ledger.filter(x => x.userId === u.id);
+      root.innerHTML = `
+        <div class="panel">
+          <div class="flex-b mb-2"><strong>Nạp tiền (VietQR)</strong><span class="badge gold">${esc(qr.bank)}</span></div>
+          <div class="kv"><span>STK</span><span class="mono"><b>${esc(qr.acc)}</b> (${esc(qr.owner)})</span></div>
+          <div class="gap-2 mt-2">
+            <input class="input" id="dep-amt" type="number" min="10000" placeholder="Số tiền VND (VD: 100000)" style="flex:1" />
+            <button class="btn btn-gold" onclick="requestDeposit()">Gửi yêu cầu nạp</button>
+          </div>
+        </div>
+        <div class="panel">
+          <strong class="mb-2" style="display:block">Sổ cái giao dịch (Append-only)</strong>
+          <div class="card-list">
+            ${ledger.map(tx => `<div class="panel" style="background:var(--card-2);margin:0"><div class="flex-b"><span class="mono">${esc(tx.id)}</span><b>${fmt(tx.amount)}</b></div><div class="muted" style="font-size:11.5px">${esc(tx.type)} • ${esc(tx.note)} • ${esc(tx.at)}</div></div>`).join("") || `<div class="muted">${t("empty")}</div>`}
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Mã TX</th><th>Loại</th><th>Số tiền</th><th>Tham chiếu</th><th>Ghi chú</th><th>Thời gian</th></tr></thead><tbody>
+            ${ledger.map(tx => `<tr><td class="mono">${esc(tx.id)}</td><td>${esc(tx.type)}</td><td><b>${fmt(tx.amount)}</b></td><td class="mono">${esc(tx.ref)}</td><td>${esc(tx.note)}</td><td>${esc(tx.at)}</td></tr>`).join("")}
+          </tbody></table></div>
+        </div>`;
+    }
+
+    function requestDeposit() {
+      const amt = Number($("dep-amt").value || 0);
+      if (amt < 10000) return toast("Tối thiểu 10.000₫.");
+      const u = currentUser();
+      const dep = { id: uid("DEP"), userId: u.id, email: u.email, amount: amt, status: "pending", at: nowIso() };
+      db.deposits.unshift(dep);
+      appendAudit(`Yêu cầu nạp ${dep.id} (${amt}₫)`);
+      saveDb(); render(); toast("Đã gửi yêu cầu nạp.");
+    }
+
+    function renderAccount(root) {
+      const u = currentUser();
+      root.innerHTML = `
+        <div class="panel">
+          <div class="kv"><span>Tên</span><b>${esc(u.name)}</b></div>
+          <div class="kv"><span>Email</span><b>${esc(u.email)}</b></div>
+          <div class="kv"><span>Vai trò / Hạng</span><b>${u.role.toUpperCase()} • ${esc(u.vip)}</b></div>
+          <div class="kv"><span>Thuế CTV cấu hình</span><b>${u.ctvTaxPct}%</b></div>
+          <div class="kv"><span>Số dư</span><b style="color:var(--gold)">${fmt(u.balance)}</b></div>
+        </div>
+        <div class="panel">
+          <div class="muted" style="font-size:12px">
+            <b>Lưu ý kiến trúc:</b> File HTML chạy trực tiếp trình duyệt nên RBAC, hash SHA-256, OTP, sổ cái và rate-limit ở trên là mô phỏng cục bộ. Khi đưa lên sản xuất thật, các phần Argon2id/bcrypt, OTP email thật, webhook thanh toán, cookie HttpOnly và kiểm tra quyền phải đặt ở backend.
+          </div>
+        </div>`;
+    }
+
+    function renderCtv(root) {
+      if (!guardAction(["ctv", "admin"])) return;
+      const u = currentUser();
+      const myProds = db.products.filter(p => u.role === "admin" || p.sellerEmail === u.email);
+      root.innerHTML = `
+        <div class="panel">
+          <div class="flex-b mb-2"><strong>CTV Hub (Thuế: ${u.ctvTaxPct}%)</strong><span class="badge">Giới hạn 30 SP/mục</span></div>
+          <div class="grid-prod mb-3">
+            <input class="input" id="ctv-title" placeholder="Tên sản phẩm" />
+            <input class="input" id="ctv-price" type="number" placeholder="Giá VND" />
+            <select class="input" id="ctv-cat">${db.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select>
+            <select class="input" id="ctv-mode"><option value="auto">Tự động</option><option value="chat">Escrow</option></select>
+          </div>
+          <textarea class="input mb-2" id="ctv-lines" placeholder="Mỗi dòng 1 mã/acc (nếu tự động) hoặc nhập số lượng ở dòng đầu"></textarea>
+          <button class="btn btn-gold btn-block" onclick="ctvCreateProd()">Đăng sản phẩm</button>
+        </div>
+        <div class="panel">
+          <strong class="mb-2" style="display:block">Sản phẩm của tôi (${myProds.length})</strong>
+          ${myProds.map(p => `<div class="kv"><span>${esc(p.title)} • Kho: ${p.stock}</span><button class="btn btn-bad btn-sm" onclick="delProd('${p.id}')">Xóa</button></div>`).join("")}
+        </div>`;
+    }
+
+    function ctvCreateProd() {
+      if (!guardAction(["ctv", "admin"])) return;
+      const u = currentUser();
+      const catId = $("ctv-cat").value;
+      if (db.products.filter(p => p.catId === catId && p.sellerEmail === u.email).length >= 30) return toast("Đạt giới hạn 30 SP/danh mục.");
+      const mode = $("ctv-mode").value;
+      const lines = mode === "auto" ? $("ctv-lines").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean) : [];
+      const stock = mode === "auto" ? lines.length : Math.max(1, Number($("ctv-lines").value || 5));
+      db.products.unshift({
+        id: uid("P"), catId, title: $("ctv-title").value.trim() || "SP mới",
+        price: Math.max(1000, Number($("ctv-price").value || 20000)),
+        mode, stockLines: lines, stock, sold: 0, sellerEmail: u.email, desc: "CTV đăng"
+      });
+      appendAudit("CTV đăng sản phẩm");
+      saveDb(); render(); toast("Đã đăng.");
+    }
+
+    function delProd(pid) {
+      if (!guardAction(["ctv", "admin"])) return;
+      db.products = db.products.filter(p => p.id !== pid);
+      appendAudit("Xóa sản phẩm " + pid);
+      saveDb(); render(); toast("Đã xóa.");
+    }
+
+    function renderAdmin(root) {
+      if (!guardAction(["admin"])) return;
+      const rev = db.orders.filter(o => o.stage === "completed").reduce((s, o) => s + o.total, 0);
+      const profit = db.orders.filter(o => o.stage === "completed").reduce((s, o) => s + o.fee, 0);
+      root.innerHTML = `
+        <div class="zone-bar">
+          ${ADMIN_ZONES.map(([k, lbl]) => `<button class="zone-tab ${adminZone===k?"active":""}" onclick="adminZone='${k}';render()">${lbl}</button>`).join("")}
+        </div>
+        <div id="admin-zone-body"></div>`;
+      const box = $("admin-zone-body");
+
+      if (adminZone === "overview") {
+        box.innerHTML = `<div class="grid-kpis">
+          <div class="kpi"><div class="lbl">Doanh thu</div><div class="val">${fmt(rev)}</div></div>
+          <div class="kpi"><div class="lbl">Lợi nhuận phí</div><div class="val">${fmt(profit)}</div></div>
+          <div class="kpi"><div class="lbl">Đơn hàng</div><div class="val">${db.orders.length}</div></div>
+          <div class="kpi"><div class="lbl">Người dùng</div><div class="val">${db.users.length}</div></div>
+        </div>`;
+      } else if (adminZone === "users") {
+        box.innerHTML = `<div class="panel">${db.users.map(u => `
+          <div class="kv">
+            <div><b>${esc(u.name)}</b> <span class="badge">${u.role}</span> <span class="badge gold">${esc(u.vip)}</span><div class="muted" style="font-size:11.5px">${esc(u.email)} • Thuế CTV: ${u.ctvTaxPct}%</div></div>
+            <div class="gap-2">
+              <select class="input" style="height:32px;width:auto" onchange="setUserVip('${u.id}',this.value)">${["VIP 1","VIP 2","VIP 3","VIP 4"].map(v=>`<option ${u.vip===v?"selected":""}>${v}</option>`).join("")}</select>
+              <input class="input" type="number" style="height:32px;width:72px" value="${u.ctvTaxPct}" onchange="setUserTax('${u.id}',this.value)" title="Thuế CTV %" />
+              ${u.role!=="admin"?`<button class="btn btn-bad btn-sm" onclick="toggleBan('${u.id}')">${u.banned?"Mở":"Ban"}</button>`:""}
+            </div>
+          </div>`).join("")}</div>`;
+      } else if (adminZone === "products") {
+        box.innerHTML = `<div class="panel">${db.products.map(p => `<div class="kv"><span>${esc(p.title)} • ${fmt(p.price)}</span><button class="btn btn-bad btn-sm" onclick="delProd('${p.id}')">Xóa</button></div>`).join("")}</div>`;
+      } else if (adminZone === "categories") {
+        box.innerHTML = `<div class="panel"><div class="gap-2 mb-2"><input class="input" id="nc-name" placeholder="Tên danh mục" style="flex:1" /><button class="btn btn-gold btn-sm" onclick="createCat()">Thêm</button></div>${db.categories.map(c=>`<div class="kv"><b>${esc(c.name)}</b><span class="muted">${esc(c.ownerEmail)}</span></div>`).join("")}</div>`;
+      } else if (adminZone === "orders") {
+        renderOrders(box);
+      } else if (adminZone === "deposits") {
+        box.innerHTML = `<div class="panel">${db.deposits.map(d => `<div class="kv"><span><b>${esc(d.id)}</b> • ${esc(d.email)} • ${fmt(d.amount)} • ${d.status}</span>${d.status==="pending"?`<div class="gap-2"><button class="btn btn-ok btn-sm" onclick="decideDeposit('${d.id}','approved')">Duyệt</button><button class="btn btn-bad btn-sm" onclick="decideDeposit('${d.id}','rejected')">Từ chối</button></div>`:""}</div>`).join("")}</div>`;
+      } else if (adminZone === "withdrawals") {
+        box.innerHTML = `<div class="panel">${db.withdrawals.map(w => `<div class="kv"><span><b>${esc(w.id)}</b> • ${esc(w.email)} • ${fmt(w.amount)} • ${w.status}</span>${w.status==="pending"?`<button class="btn btn-ok btn-sm" onclick="approveWd('${w.id}')">Duyệt</button>`:""}</div>`).join("")}</div>`;
+      } else if (adminZone === "inventory") {
+        box.innerHTML = `<div class="panel">${db.products.map(p => `<div class="kv"><span>${esc(p.title)}</span><span class="badge ${p.stock<=2?"warn":"ok"}">Tồn: ${p.stock}</span></div>`).join("")}</div>`;
+      } else if (adminZone === "promos") {
+        const fs = db.flashSale;
+        box.innerHTML = `<div class="panel">
+          <strong>Flash Sale</strong>
+          <div class="gap-2 mt-2 mb-2">
+            <label class="badge"><input type="checkbox" ${fs.enabled?"checked":""} onchange="db.flashSale.enabled=this.checked;saveDb();render()" /> Bật Flash Sale</label>
+            <input class="input" type="number" style="width:110px" value="${fs.pct}" onchange="db.flashSale.pct=Math.min(80,Math.max(1,Number(this.value||10)));saveDb();render()" /> %
+          </div>
+          ${db.products.map(p => `<label class="kv"><input type="checkbox" ${fs.productIds.includes(p.id)?"checked":""} onchange="toggleFlashProd('${p.id}',this.checked)" /> <span style="flex:1;margin-left:8px">${esc(p.title)}</span></label>`).join("")}
+        </div>`;
+      } else if (adminZone === "audit") {
+        box.innerHTML = `<div class="panel">${db.audit.slice(0,40).map(a => `<div class="kv"><span class="mono">${esc(a.at)}</span><span>${esc(a.actor)}: ${esc(a.action)}</span></div>`).join("")}</div>`;
+      } else if (adminZone === "settings") {
+        const qr = getQr();
+        box.innerHTML = `<div class="panel">
+          <div class="field"><label>Ngân hàng</label><input class="input" id="qr-bank" value="${esc(qr.bank)}" /></div>
+          <div class="field"><label>STK</label><input class="input" id="qr-acc" value="${esc(qr.acc)}" /></div>
+          <div class="field"><label>Chủ TK</label><input class="input" id="qr-owner" value="${esc(qr.owner)}" /></div>
+          <div class="gap-2">
+            <button class="btn btn-gold btn-sm" onclick="saveQr()">Lưu QR</button>
+            <button class="btn btn-sec btn-sm" onclick="exportJson()">Backup JSON</button>
+          </div>
+        </div>`;
+      }
+    }
+
+    function setUserVip(uid, vip) { const u = db.users.find(x=>x.id===uid); if(u){ u.vip=vip; appendAudit(`Nâng ${u.email} -> ${vip}`); saveDb(); toast("Đã cập nhật VIP."); } }
+    function setUserTax(uid, pct) { const u = db.users.find(x=>x.id===uid); if(u){ u.ctvTaxPct=Math.max(0,Math.min(50,Number(pct||0))); appendAudit(`Thuế ${u.email} -> ${u.ctvTaxPct}%`); saveDb(); toast("Đã cập nhật thuế."); } }
+    function toggleBan(uid) { const u = db.users.find(x=>x.id===uid); if(u && u.role!=="admin"){ u.banned=!u.banned; appendAudit(`Ban/Unban ${u.email}`); saveDb(); render(); } }
+    function createCat() { const n = $("nc-name").value.trim(); if(!n) return; db.categories.push({ id:uid("C"), name:n, ownerEmail:"ctv@thphat.vn" }); saveDb(); render(); }
+    function decideDeposit(id, st) {
+      const d = db.deposits.find(x=>x.id===id); if(!d || d.status!=="pending") return;
+      d.status = st;
+      if(st==="approved"){ const u = db.users.find(x=>x.id===d.userId); if(u){ u.balance+=d.amount; u.totalIn+=d.amount; appendLedger({ userId:u.id, type:"deposit", amount:d.amount, ref:d.id, note:"Duyệt nạp" }); } }
+      appendAudit(`Nạp ${id} -> ${st}`); saveDb(); render();
+    }
+    function approveWd(id) {
+      const w = db.withdrawals.find(x=>x.id===id); if(!w || w.status!=="pending") return;
+      const u = db.users.find(x=>x.id===w.userId); if(!u || u.balance < w.amount) return toast("Số dư không đủ.");
+      w.status="approved"; u.balance-=w.amount;
+      appendLedger({ userId:u.id, type:"withdraw", amount:-w.amount, ref:w.id, note:"Duyệt rút CTV" });
+      appendAudit(`Rút ${id} approved`); saveDb(); render();
+    }
+    function toggleFlashProd(pid, on) {
+      const ids = db.flashSale.productIds;
+      if (on && !ids.includes(pid)) ids.push(pid);
+      if (!on) db.flashSale.productIds = ids.filter(x => x !== pid);
+      saveDb();
+    }
+    function saveQr() {
+      localStorage.setItem(QR_KEY, JSON.stringify({ bank:$("qr-bank").value.trim(), acc:$("qr-acc").value.trim(), owner:$("qr-owner").value.trim(), qrUrl:"" }));
+      appendAudit("Cập nhật QR"); toast("Đã lưu QR.");
+    }
+    function exportJson() {
+      const b = new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+      const a = document.createElement("a"); a.href=URL.createObjectURL(b); a.download="pvsp-v4-backup.json"; a.click();
+    }
+
+    (async function boot(){
+      try { db = JSON.parse(localStorage.getItem(DB_KEY) || "null"); } catch {}
+      if (!db || !Array.isArray(db.users)) db = seedDb();
+      await ensureSeedHashes();
+      applyTheme(); syncLabels(); drawCaptcha();
+    })();
+  </script>
+</body>
+</html>
